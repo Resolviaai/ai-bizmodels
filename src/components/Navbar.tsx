@@ -1,16 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sparkles } from 'lucide-react';
+import { Sparkles, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './ThemeToggle';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
-
-  const isActive = (path: string) => location.pathname === path;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,14 +16,14 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Products', path: '/products' },
-    { name: 'Services', path: '/services' },
-    { name: 'Training', path: '/training' },
-    { name: 'Pricing', path: '/pricing' },
-    { name: 'Case Studies', path: '/case-studies' },
-  ];
+  const handleScrollToWaitlist = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    const waitlistElement = document.getElementById('waitlist');
+    if (waitlistElement) {
+      waitlistElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <motion.header
@@ -40,46 +36,24 @@ export default function Navbar() {
       )}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
+        <a href="#" className="flex items-center gap-2 group">
           <div className="w-8 h-8 rounded-lg bg-neutral-200/50 dark:bg-white/10 border border-neutral-300 dark:border-white/20 flex items-center justify-center shadow-[0_0_15px_rgba(0,0,0,0.1)] dark:shadow-[0_0_15px_rgba(255,255,255,0.2)] group-hover:shadow-[0_0_25px_rgba(0,0,0,0.2)] dark:group-hover:shadow-[0_0_25px_rgba(255,255,255,0.4)] transition-all">
-            <Sparkles className="w-4 h-4 text-neutral-900 dark:text-white" />
+            <span className="w-4 h-4 text-neutral-900 dark:text-white font-bold text-[10px] leading-tight flex items-center justify-center">FF</span>
           </div>
           <span className="font-semibold text-xl tracking-tight text-neutral-900 dark:text-white dark:text-glow">
-            AI BizModels
+            FrameFlow
           </span>
-        </Link>
+        </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className={cn(
-                "text-sm font-medium transition-colors",
-                isActive(link.path)
-                  ? "text-neutral-900 dark:text-white"
-                  : "text-neutral-600 dark:text-gray-400 hover:text-neutral-900 dark:hover:text-white"
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-        </nav>
-
         <div className="hidden md:flex items-center gap-4">
-          <Link
-            to="/contact"
-            className="text-sm font-medium text-neutral-600 dark:text-gray-300 hover:text-neutral-900 dark:hover:text-white transition-colors"
-          >
-            Contact
-          </Link>
-          <Link
-            to="/book-demo"
+          <a
+            href="#waitlist"
+            onClick={handleScrollToWaitlist}
             className="text-sm font-medium bg-neutral-900 dark:bg-white text-white dark:text-black px-5 py-2.5 rounded-full hover:bg-neutral-800 dark:hover:bg-gray-200 transition-all hover:scale-105 active:scale-95"
           >
-            Book Demo
-          </Link>
+            Join Waitlist
+          </a>
           <ThemeToggle />
         </div>
 
@@ -102,29 +76,13 @@ export default function Navbar() {
           animate={{ opacity: 1, y: 0 }}
           className="absolute top-full left-0 right-0 bg-white/95 dark:bg-black/95 backdrop-blur-xl border-b border-neutral-200 dark:border-white/10 p-6 flex flex-col gap-4 md:hidden"
         >
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              onClick={() => setMobileMenuOpen(false)}
-              className={cn(
-                "text-lg font-medium transition-colors",
-                isActive(link.path)
-                  ? "text-neutral-900 dark:text-white"
-                  : "text-neutral-600 dark:text-gray-300 hover:text-neutral-900 dark:hover:text-white"
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <hr className="border-neutral-200 dark:border-white/10 my-2" />
-          <Link
-            to="/book-demo"
-            onClick={() => setMobileMenuOpen(false)}
+          <a
+            href="#waitlist"
+            onClick={handleScrollToWaitlist}
             className="text-center text-sm font-medium bg-neutral-900 dark:bg-white text-white dark:text-black px-5 py-3 rounded-full hover:bg-neutral-800 dark:hover:bg-gray-200 transition-all"
           >
-            Book Demo
-          </Link>
+            Join Waitlist
+          </a>
         </motion.div>
       )}
     </motion.header>
